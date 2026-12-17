@@ -28,6 +28,16 @@ const PageSectionSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// A question and answer written for one product, shown under its inquiry form and
+// published to search engines as FAQ data (see lib/faqs.js).
+const FaqItemSchema = new mongoose.Schema(
+  {
+    question: { type: String, required: true, trim: true },
+    answer: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
 const ProductSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
@@ -48,6 +58,7 @@ const ProductSchema = new mongoose.Schema(
     fullDescription: { type: String, default: '' },
     specifications: [SpecificationSchema],
     shippingInfo: [SpecificationSchema], // per-product Shipping & Payment tab rows (e.g. FOB Port, Packaging)
+    faq: [FaqItemSchema], // questions buyers ask about this product, with plain-text answers
     images: [{ type: String }],
     video: { type: String, default: '' }, // Cloudinary video URL, shown in place of the main image when set
     pageSections: [PageSectionSchema],

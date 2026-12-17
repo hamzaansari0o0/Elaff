@@ -5,6 +5,7 @@
 // is missing. Plain functions, so they are tested without a browser or database.
 // (Imports carry a ".js" extension so Node's test runner can load this file.)
 import { COMPANY_DESCRIPTION } from './seo.js';
+import { shortName } from './answerBlocks.js';
 
 const clean = (value) => (typeof value === 'string' ? value.trim() : '');
 
@@ -79,9 +80,18 @@ const rowsAsText = (rows) =>
 // `product` is a serialized Product. The second argument (Company Settings) is
 // accepted but unused, so callers don't change if company facts are added later.
 export function productFaqs(product, settings) {
-  const name = clean(product?.title);
-  const items = [];
-  const add = (question, answer) => answer && items.push({ question, answer });
+  // Titles can carry extra words after a dash or comma ("Frozen Chicken Leg Quarter –
+  // Halal IQF Wholesale"); in a question only the product's name reads naturally.
+  const name = shortName(clean(product?.title));
+
+  // Questions written for this product in Admin come first, then the ones built from its fields.
+  const items = (Array.isArray(product?.faq) ? product.faq : [])
+    .map((item) => ({ question: clean(item?.question), answer: clean(item?.answer) }))
+    .filter((item) => item.question && item.answer);
+  const add = (question, answer) => {
+    const taken = items.some((item) => item.question.toLowerCase() === question.toLowerCase());
+    if (answer && !taken) items.push({ question, answer });
+  };
 
   const moq = clean(product?.moq);
   if (moq) add(`What is the minimum order quantity for ${name}?`, `The minimum order for ${name} is ${moq}.`);

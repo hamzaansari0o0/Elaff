@@ -4,7 +4,7 @@ description: A practical guide to shipping frozen food overseas: reefer containe
 keyword: frozen food shipping
 keywords: reefer container, cold chain export, ship frozen food internationally, frozen food import
 date: 2026-10-12
-updated: 2026-10-12
+updated: 2026-11-08
 order: 6
 collections: frozen-foods, meat-poultry
 products: frozen-chicken-leg-quarter, frozen-mangoes
@@ -77,7 +77,7 @@ Plan the arrival before the ship sails:
 
 ## How we help
 
-We offer international logistics, warehousing, customs clearance agency services and delivery solutions, and we work on EXW, FOB or CNF terms. See our [frozen foods collection](/collection/frozen-foods) and [meat and poultry collection](/collection/meat-poultry), such as [frozen chicken leg quarters](/product/frozen-chicken-leg-quarter) and [frozen mangoes](/product/frozen-mangoes). Then [send us an inquiry](/contact) with your product, quantity and destination port.
+We offer international logistics, warehousing, customs clearance agency services and delivery solutions, and we work on EXW, FOB or CNF terms. See our [frozen foods collection](/collection/frozen-foods) and [meat and poultry collection](/collection/meat-poultry), such as [frozen chicken leg quarters](/product/frozen-chicken-leg-quarter) and [frozen mangoes](/product/frozen-mangoes). Then [send us an inquiry](/contact) with your product, quantity and destination port. For fish and shellfish, read our [frozen fish wholesale guide](/blog/frozen-fish-wholesale-importers-guide).
 
 ## Frequently asked questions
 

@@ -27,8 +27,9 @@ const LAUNCH_SLUGS = [
   'choose-reliable-wholesale-food-supplier',
 ];
 
-// Pages that exist on the live site (checked 2026-10-12). Articles may link only to these
-// and to each other, so a renamed collection or product shows up here instead of as a 404.
+// Pages that exist on the live site (checked 2026-10-12; products for the cooking oil, frozen fish and
+// energy/soft drinks guides added 2026-11-08 after checking them in the live catalog). Articles may link
+// only to these and to each other, so a renamed collection or product shows up here instead of as a 404.
 const COLLECTIONS = [
   'agriculture', 'animal-feed', 'baby-food-general-supplies', 'coffee-drinks', 'condiments-edible-oil',
   'confectionery', 'cooking-oil', 'energy-drinks', 'food-beverages', 'fresh-fruits', 'fresh-vegetables',
@@ -48,6 +49,21 @@ const PRODUCTS = [
   'frozen-mozzarella-cheese-sherded',
   'frozen-strawberry',
   'pomegranate',
+  // cooking oil guide
+  'high-quality-100-crude-refined-sunflower-oil-for-cooking-deodorized-packaging-drum-or-plastic-bottle',
+  'food-grade-rbd-palm-olein-cooking-oil-crude-refined-vegetable-oil-for-bakeries-red-palm-oil-in-bulk-plastic-bottle-packaging-1-year',
+  'wholesale-refined-soybean-oil-bulk-availability-premium-product-fast-delivery-trusted-supplier-1-year',
+  '100-pure-refined-rapeseed-oil-premium-canola-cooking-oil-bulk-high-quality-edible-oil-for-restaurants-and-households-1-year',
+  // frozen fish guide
+  'frozen-tilapia-fish',
+  'fresh-frozen-salmon-fillets',
+  'frozen-skipjack-tuna-fish',
+  'frozen-fresh-red-shrimps',
+  // energy and soft drinks guide
+  'premium-monster-energy-drink-500ml-can',
+  'red-bull-original-energy-drink',
+  'sprite-330ml-can',
+  'premium-quality-pepsi-330ml-355ml-500ml-can',
 ];
 const FIXED_PAGES = ['/contact', '/shop', '/about'];
 

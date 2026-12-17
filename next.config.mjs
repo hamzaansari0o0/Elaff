@@ -11,10 +11,13 @@ const nextConfig = {
 
   // The blog reads its articles from content/blog at runtime (pages and the
   // sitemap regenerate in the background), and Next only ships files it can see
-  // being used. This guarantees the articles are in those routes' bundles.
+  // being used. This guarantees the articles are in those routes' bundles. The
+  // collection and product pages list the guides that cover them, so they read the folder too.
   outputFileTracingIncludes: {
     '/blog': ['./content/blog/**/*'],
     '/blog/*': ['./content/blog/**/*'],
+    '/collection/*': ['./content/blog/**/*'],
+    '/product/*': ['./content/blog/**/*'],
     '/sitemap.xml': ['./content/blog/**/*'],
   },
 };

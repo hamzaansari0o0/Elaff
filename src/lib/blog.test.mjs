@@ -1,9 +1,86 @@
-import { describe, test, before, after } from 'node:test';
+import { describe, test, before, after, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { loadArticles, newestFirst } from './blog.js';
+import { loadArticles, newestFirst, articlesForCollection, articlesForProduct, safeGuides } from './blog.js';
+
+describe('articlesForProduct', () => {
+  const entry = (slug, products, collections) => ({ slug, products, collections });
+  const list = [
+    entry('a', [], ['frozen-foods']),
+    entry('b', ['frozen-mangoes'], ['frozen-foods', 'fresh-fruits']),
+    entry('c', [], ['seafood']),
+    entry('d', ['frozen-mangoes'], []),
+    entry('e', [], ['frozen-foods']),
+    entry('f', [], ['frozen-foods']),
+  ];
+
+  test('guides that name the product come first, then guides that cover its collections', () => {
+    assert.deepEqual(articlesForProduct(list, 'frozen-mangoes', ['frozen-foods']).map((item) => item.slug), ['b', 'd', 'a']);
+  });
+
+  test('stops at the limit and never repeats a guide', () => {
+    const slugs = articlesForProduct(list, 'frozen-mangoes', ['frozen-foods', 'fresh-fruits'], 5).map((item) => item.slug);
+    assert.deepEqual(slugs, ['b', 'd', 'a', 'e', 'f']);
+    assert.equal(new Set(slugs).size, slugs.length);
+  });
+
+  test('a product with no guide and no matching collection gets none', () => {
+    assert.deepEqual(articlesForProduct(list, 'unknown-product', ['personal-care']), []);
+    assert.deepEqual(articlesForProduct(list, 'unknown-product'), []);
+    assert.deepEqual(articlesForProduct([], 'frozen-mangoes', ['frozen-foods']), []);
+  });
+});
+
+describe('safeGuides', () => {
+  test('returns what the selector picks from the articles', () => {
+    assert.deepEqual(safeGuides((articles) => articles.slice(0, 1), () => ['x', 'y']), ['x']);
+  });
+
+  test('turns a failed read into no guides instead of an error, and says so in the log', () => {
+    const log = mock.method(console, 'error', () => {});
+    try {
+      const guides = safeGuides(
+        (articles) => articles,
+        () => {
+          throw new Error('folder missing');
+        }
+      );
+      assert.deepEqual(guides, []);
+      assert.equal(log.mock.callCount(), 1);
+    } finally {
+      log.mock.restore();
+    }
+  });
+});
+
+describe('articlesForCollection', () => {
+  const entry = (slug, collections) => ({ slug, collections });
+  const list = [
+    entry('a', ['frozen-foods', 'seafood']),
+    entry('b', ['cooking-oil']),
+    entry('c', ['frozen-foods']),
+    entry('d', []),
+    entry('e', ['frozen-foods']),
+    entry('f', ['frozen-foods']),
+  ];
+
+  test('keeps only the articles that name the collection, in the order given', () => {
+    assert.deepEqual(articlesForCollection(list, 'seafood').map((item) => item.slug), ['a']);
+    assert.deepEqual(articlesForCollection(list, 'cooking-oil').map((item) => item.slug), ['b']);
+  });
+
+  test('stops at the limit (three by default) and keeps the first ones', () => {
+    assert.deepEqual(articlesForCollection(list, 'frozen-foods').map((item) => item.slug), ['a', 'c', 'e']);
+    assert.deepEqual(articlesForCollection(list, 'frozen-foods', 2).map((item) => item.slug), ['a', 'c']);
+  });
+
+  test('returns nothing for a collection no article names, or for an empty list', () => {
+    assert.deepEqual(articlesForCollection(list, 'personal-care-household-cleaning'), []);
+    assert.deepEqual(articlesForCollection([], 'frozen-foods'), []);
+  });
+});
 
 describe('newestFirst', () => {
   const entry = (overrides) => ({ date: '2026-01-01', updated: '2026-01-01', order: null, slug: 'x', ...overrides });

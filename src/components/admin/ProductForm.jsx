@@ -44,6 +44,8 @@ export default function ProductForm({ initialData, productId }) {
   const [images, setImages] = useState(initialData?.images || []);
   const [video, setVideo] = useState(initialData?.video || '');
   const [pageSections, setPageSections] = useState(initialData?.pageSections || []);
+  // The FAQ is edited as question/answer rows, with the same row editor as the specifications.
+  const [faq, setFaq] = useState((initialData?.faq || []).map((item) => ({ label: item.question || '', value: item.answer || '' })));
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -112,6 +114,9 @@ export default function ProductForm({ initialData, productId }) {
       fullDescription,
       specifications: specifications.filter((s) => s.label && s.value),
       shippingInfo: shippingInfo.filter((s) => s.label && s.value),
+      faq: faq
+        .filter((row) => row.label?.trim() && row.value?.trim())
+        .map((row) => ({ question: row.label.trim(), answer: row.value.trim() })),
       images,
       video,
       pageSections: pageSections
@@ -416,6 +421,22 @@ export default function ProductForm({ initialData, productId }) {
           onChange={setShippingInfo}
           labelPlaceholder="Label (e.g. FOB Port)"
           valuePlaceholder="Value (e.g. Port of Montreal, Canada)"
+        />
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-white border border-gray-200 rounded-xl p-6 space-y-3">
+        <h2 className="text-sm font-black text-gray-900 uppercase tracking-wide">Questions &amp; Answers (FAQ)</h2>
+        <p className="text-xs text-gray-500">
+          Shown under the inquiry form on this product&apos;s page and published to search engines as FAQ data.
+          Write questions buyers really ask (for example &quot;Is it halal certified?&quot;) and answer in plain
+          text, without HTML. Only state facts that are true for this product.
+        </p>
+        <KeyValueListEditor
+          rows={faq}
+          onChange={setFaq}
+          labelPlaceholder="Question (e.g. Is it halal certified?)"
+          valuePlaceholder="Answer"
         />
       </section>
 

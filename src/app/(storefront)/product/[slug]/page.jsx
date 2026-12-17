@@ -8,6 +8,8 @@ import { productBreadcrumbs } from '@/lib/breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import FaqSection from '@/components/seo/FaqSection';
 import { productFaqs } from '@/lib/faqs';
+import GuidesRow from '@/components/blog/GuidesRow';
+import { articlesForProduct, safeGuides } from '@/lib/blog';
 
 // Refreshes each product's cached page at most once a minute, same pattern
 // as the About/home pages — without it, a page rendered once at build time
@@ -49,6 +51,11 @@ export default async function ProductPage({ params }) {
     getCompanySettings(),
   ]);
 
+  // Buying guides that name this product, then those that cover its collections: links
+  // back to the guides that already link to it, and a reading path before the inquiry.
+  const collectionSlugs = (product.collections || []).map((collection) => collection?.slug).filter(Boolean);
+  const guides = safeGuides((articles) => articlesForProduct(articles, product.slug, collectionSlugs));
+
   return (
     <>
       {/* Drafts are kept out of search results, so they get no structured data either. */}
@@ -58,6 +65,7 @@ export default async function ProductPage({ params }) {
         related={relatedProducts.map(toCardShape)}
         company={companySettings}
         faq={<FaqSection items={productFaqs(product, companySettings)} path={`/product/${product.slug}`} />}
+        guides={<GuidesRow articles={guides} heading="Buying guides" id="product-guides" className="mt-4" />}
       />
     </>
   );

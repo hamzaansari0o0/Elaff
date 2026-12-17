@@ -49,7 +49,7 @@ export function collectionAnswer(collection, productCount) {
 // ("... Wholesale | Buy ... In Bulk | ... Supplier"). In a sentence, use the part
 // before the first separator, and at most 10 words of it.
 const MAX_NAME_WORDS = 10;
-function shortName(title) {
+export function shortName(title) {
   const first = title.split(/\s[|/–—-]\s|,\s/)[0].trim() || title;
   const words = first.split(/\s+/);
   return words.length > MAX_NAME_WORDS ? `${words.slice(0, MAX_NAME_WORDS).join(' ')}…` : first;

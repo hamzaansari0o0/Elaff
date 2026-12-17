@@ -280,8 +280,9 @@ function WhyChooseBanner({ product }) {
   );
 }
 
-// `faq` is a ready-made FAQ section (a server-rendered element) shown under the inquiry form.
-export default function ProductDetails({ product, related = [], company = null, faq = null }) {
+// `faq` is a ready-made FAQ section (a server-rendered element) shown under the inquiry form,
+// and `guides` a ready-made row of buying-guide cards shown under that.
+export default function ProductDetails({ product, related = [], company = null, faq = null, guides = null }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { addItem, isInCart } = useCart();
 
@@ -422,6 +423,8 @@ export default function ProductDetails({ product, related = [], company = null, 
         <InlineInquiryForm product={product} companyName={company?.companyName} price={price} />
 
         {faq}
+
+        {guides}
 
         {/* Related Products */}
         {related.length > 0 && (

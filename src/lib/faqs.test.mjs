@@ -79,6 +79,42 @@ describe('productFaqs', () => {
     assert.deepEqual(list, []);
   });
 
+  test('questions written for the product come first, trimmed, with incomplete ones dropped', () => {
+    const list = productFaqs(
+      {
+        ...product,
+        moq: '500-1000 ctns',
+        faq: [
+          { question: '  Is it halal certified?  ', answer: ' Yes, inspected and certified. ' },
+          { question: 'Empty answer?', answer: '   ' },
+          { question: '', answer: 'No question' },
+        ],
+      },
+      {}
+    );
+    assert.deepEqual(questions(list), ['Is it halal certified?', 'What is the minimum order quantity for Frozen Mangoes?']);
+    assert.equal(list[0].answer, 'Yes, inspected and certified.');
+  });
+
+  test('a question written for the product is not repeated by the one built from its fields', () => {
+    const list = productFaqs(
+      { ...product, moq: '500-1000 ctns', faq: [{ question: 'what is the minimum order quantity for frozen mangoes?', answer: 'It is 500 cartons.' }] },
+      {}
+    );
+    assert.equal(list.length, 1);
+    assert.equal(list[0].answer, 'It is 500 cartons.');
+  });
+
+  test('questions use only the product name, not the extra words after a dash or comma in its title', () => {
+    const list = productFaqs({ title: 'Frozen Chicken Leg Quarter – Halal IQF Wholesale', moq: '800-1000 ctn' }, {});
+    assert.equal(list[0].question, 'What is the minimum order quantity for Frozen Chicken Leg Quarter?');
+    assert.ok(list[0].answer.startsWith('The minimum order for Frozen Chicken Leg Quarter is'));
+  });
+
+  test('a faq that is not a list is ignored', () => {
+    assert.deepEqual(productFaqs({ ...product, faq: 'not a list' }, {}), []);
+  });
+
   test('blank rows are ignored', () => {
     assert.deepEqual(productFaqs({ ...product, shippingInfo: [{ label: 'FOB Port', value: '' }] }, {}), []);
   });

@@ -1,10 +1,10 @@
 ---
-title: Buying Fresh Fruit in Bulk: Fuji Apples, Red Grapes, Pomegranates, Mandarins
-description: How importers buy fresh fruit by the container: size, grade, packing, season, documents and quality checks, with notes on apples, grapes and mandarins.
+title: Buying Fresh Fruit in Bulk: Fuji Apples, Red Grapes, Pomegranates, Sweet Oranges
+description: How importers buy fresh fruit by the container: size, grade, packing, season, documents and quality checks, with notes on apples, grapes and oranges.
 keyword: wholesale fresh fruit supplier
-keywords: Fuji apple wholesale, red grapes bulk, pomegranate wholesale, Valencia mandarins, fresh fruit export
+keywords: Fuji apple wholesale, red grapes bulk, pomegranate wholesale, sweet oranges wholesale, fresh fruit export
 date: 2026-10-12
-updated: 2026-10-12
+updated: 2026-11-08
 order: 5
 collections: fresh-fruits
 products: apples-fuji-juicey, fresh-red-grapes-global, pomegranate, fresh-sweet-mandarins-from-valencia-grade-a
@@ -22,7 +22,7 @@ Because the order is large, small mistakes are expensive. Settle every point bel
 Size is written differently for each fruit:
 
 - **Grapes** are sized by the diameter of each berry in millimetres. Our [Fresh Red Grapes](/product/fresh-red-grapes-global) are offered in A grade, 24, 26 and 28 mm.
-- **Citrus** is sized by count, the number of fruit in a carton. A lower count means bigger fruit. Our [Valencia mandarin](/product/fresh-sweet-mandarins-from-valencia-grade-a) listing shows counts from 40 to 113 per box.
+- **Citrus** is sized by count, the number of fruit in a carton. A lower count means bigger fruit. Our [sweet orange](/product/fresh-sweet-mandarins-from-valencia-grade-a) listing shows counts from 40 to 113 per box.
 - **Apples** are sized by diameter or by count per carton, together with colour and a grade such as A grade or Class 1.
 
 Agree the size range, the colour, the sugar level (Brix) and the share of defects you accept. A grade on its own means little unless the specification explains it.
@@ -33,7 +33,7 @@ Ask how the fruit is packed, because it affects both protection and how many car
 
 - Our [Fuji apple](/product/apples-fuji-juicey) listing describes plastic-crate packing, 150 pieces per carton.
 - The red grape listing describes 6.5 kg plastic crates.
-- The Valencia mandarin listing describes open cartons of 14 kg.
+- The sweet orange listing describes open cartons of 14 kg.
 - Our [pomegranate](/product/pomegranate) listing offers bulk packaging.
 
 Ask for the cartons per pallet and the cartons per container, and ask for your own labels or barcodes if you need them.
@@ -43,11 +43,11 @@ Ask for the cartons per pallet and the cartons per container, and ask for your o
 - **Fuji apples** are sweet, crisp and juicy, and they store well, which makes them a practical choice for long shipments. Ask about size, colour and firmness.
 - **Red grapes** bruise easily and lose quality quickly after harvest, so the packing and the cold chain matter more than for apples. Check the berry size, the colour and how firmly the berries hold to the stem.
 - **Pomegranates** have a thick rind that protects the fruit. Ask for the size or the weight per fruit, the colour of the rind and how many are in a carton.
-- **Valencia mandarins** are sold by count per box. Our listing gives a sugar level (Brix) of about 9 to 14 percent, which you should confirm with a sample.
+- **Sweet oranges** are sold by count per box. Our listing gives a sugar level (Brix) of about 9 to 14 percent, which you should confirm with a sample.
 
 ## Season and timing
 
-Fresh fruit is harvested in a narrow window, and quality is best close to harvest. Our grape listing speaks of fruit harvested in season, and the mandarin listing shows delivery from May to August. Ask which harvest your quote is for, and plan your shipping date around it, because late loading means older fruit on arrival.
+Fresh fruit is harvested in a narrow window, and quality is best close to harvest. Our grape listing speaks of fruit harvested in season, and the orange listing shows delivery from May to August. Ask which harvest your quote is for, and plan your shipping date around it, because late loading means older fruit on arrival.
 
 ## Documents and rules
 
@@ -85,7 +85,7 @@ Grapes are sized by the diameter of a berry in millimetres. Our red grape listin
 Most countries ask for one. It is issued by the plant-health authority of the exporting country, and your customs broker can confirm what your country requires.
 
 ### Can fresh fruit be shipped on CIF or CNF terms?
-Yes. Our grape listing says CIF and CNF are accepted, and our mandarin listing shows FOB with CIF and CNF supported. The best term depends on how much of the shipping you want to manage.
+Yes. Our grape listing says CIF and CNF are accepted, and our orange listing shows FOB with CIF and CNF supported. The best term depends on how much of the shipping you want to manage.
 
-### When is the Valencia mandarin season?
+### When is the sweet orange season?
 Our listing shows delivery from May to August. Ask us which harvest your quote refers to when you send an inquiry.

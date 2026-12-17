@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCollectionBySlug, getProductsByCollection } from '@/lib/products';
+import { articlesForCollection, safeGuides } from '@/lib/blog';
+import GuidesRow from '@/components/blog/GuidesRow';
 import RevealText from '@/components/ui/RevealText';
 import RevealCard from '@/components/ui/RevealCard';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
@@ -44,6 +46,7 @@ export default async function CollectionPage({ params }) {
   }
 
   const products = await getProductsByCollection(slug);
+  const guides = safeGuides((articles) => articlesForCollection(articles, slug));
 
   return (
     <main className="bg-slate-50 min-h-screen py-10 font-sans">
@@ -111,6 +114,10 @@ export default async function CollectionPage({ params }) {
             No products found in this collection.
           </div>
         )}
+
+        {/* Buying guides that cover this collection: links in from the category page, and
+            a reading path for buyers who want the specs before they inquire. */}
+        <GuidesRow articles={guides} heading={`Buying guides for ${collection.title}`} id="collection-guides" />
       </div>
     </main>
   );

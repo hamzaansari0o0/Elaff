@@ -4,7 +4,7 @@ description: What halal and HACCP certificates mean for food importers, what to 
 keyword: halal certified food supplier
 keywords: HACCP food supplier, halal certification for export, HACCP certificate, halal food importer, bulk food procurement Gulf region
 date: 2026-10-12
-updated: 2026-10-12
+updated: 2026-11-08
 order: 8
 collections: meat-poultry, food-beverages
 products: frozen-chicken-leg-quarter
@@ -79,7 +79,7 @@ Certificates are checked differently in each market, so ask your customs broker 
 
 For export orders we offer Halal and HACCP certification support, and our packaging can be redesigned for the target market. Our product pages list Halal certification, for example on our [frozen chicken leg quarter](/product/frozen-chicken-leg-quarter). When you look for a halal certified food supplier, tell us which certificate your market needs and we will confirm what applies to your order.
 
-Whichever supplier you choose, keep the certificates with your shipping documents. Customs officers, retailers and auditors may ask to see them months after the goods arrive, and a complete file makes every one of those conversations short. See our guides to [frozen chicken leg quarters](/blog/frozen-chicken-leg-quarter-wholesale-guide) and to how to [choose a reliable supplier](/blog/choose-reliable-wholesale-food-supplier). Browse the [meat and poultry collection](/collection/meat-poultry) or [send us an inquiry](/contact).
+Whichever supplier you choose, keep the certificates with your shipping documents. Customs officers, retailers and auditors may ask to see them months after the goods arrive, and a complete file makes every one of those conversations short. See our guides to [frozen chicken leg quarters](/blog/frozen-chicken-leg-quarter-wholesale-guide), [frozen fish wholesale](/blog/frozen-fish-wholesale-importers-guide) and to how to [choose a reliable supplier](/blog/choose-reliable-wholesale-food-supplier). Browse the [meat and poultry collection](/collection/meat-poultry) or [send us an inquiry](/contact).
 
 ## Frequently asked questions
 

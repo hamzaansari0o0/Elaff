@@ -4,7 +4,7 @@ description: EXW, FOB and CNF explained for food importers: who pays for freight
 keyword: EXW vs FOB vs CNF
 keywords: incoterms for food import, what is FOB, CNF meaning, EXW meaning, CFR incoterm, bulk confectionery delivery
 date: 2026-10-12
-updated: 2026-10-12
+updated: 2026-11-08
 order: 7
 collections: food-beverages, frozen-foods
 ---
@@ -53,11 +53,11 @@ The same container, the same product and the same ship can be bought on any of t
 
 ## Costs the term does not cover
 
-No trade term includes everything. Plan for import duty and taxes, customs broker fees, port and terminal charges, container detention, cold storage and delivery from the port. Our guide to [starting small](/blog/import-food-from-one-pallet) gives a checklist.
+No trade term includes everything. Plan for import duty and taxes, customs broker fees, port and terminal charges, container detention, cold storage and delivery from the port. Our guide to [starting small](/blog/import-food-from-one-pallet) gives a checklist. The same terms apply to bulk liquids and drinks, so see our guides to [cooking oil wholesale](/blog/cooking-oil-wholesale-bulk-buyers-guide) and [wholesale energy drinks and soft drinks](/blog/wholesale-energy-drinks-soft-drinks-buyers-guide).
 
 ## Terms we work on
 
-We work on EXW, FOB or CNF terms, with warehousing, labelling in your language, international logistics and customs clearance available. For example, our Valencia mandarin listing is quoted FOB Qingdao with CIF and CNF supported. We deliver to importers across the Gulf, the UK, the USA and South Africa. Browse the [frozen foods](/collection/frozen-foods) and [food and beverages](/collection/food-beverages) collections, then ask us which term suits your order, or [send us an inquiry](/contact) with your product and destination port. You can also read how to [check a supplier](/blog/choose-reliable-wholesale-food-supplier) before you agree terms.
+We work on EXW, FOB or CNF terms, with warehousing, labelling in your language, international logistics and customs clearance available. For example, our sweet orange listing is quoted FOB Qingdao with CIF and CNF supported. We deliver to importers across the Gulf, the UK, the USA and South Africa. Browse the [frozen foods](/collection/frozen-foods) and [food and beverages](/collection/food-beverages) collections, then ask us which term suits your order, or [send us an inquiry](/contact) with your product and destination port. You can also read how to [check a supplier](/blog/choose-reliable-wholesale-food-supplier) before you agree terms.
 
 ## Frequently asked questions
 

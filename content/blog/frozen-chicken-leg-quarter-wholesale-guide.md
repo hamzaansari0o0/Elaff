@@ -4,7 +4,7 @@ description: What bulk buyers should check when ordering frozen chicken leg quar
 keyword: frozen chicken leg quarter wholesale
 keywords: halal frozen chicken supplier, bulk frozen chicken, frozen chicken leg quarters export, IQF chicken leg quarters, 1 pallet frozen chicken wholesale
 date: 2026-10-12
-updated: 2026-10-12
+updated: 2026-11-08
 order: 1
 collections: meat-poultry, frozen-foods
 products: frozen-chicken-leg-quarter, frozen-chicken-drum-stick, frozen-chicken-breast-boneless, frozen-chicken-whole-grill
@@ -73,7 +73,7 @@ Keep photographs and the temperature record. If a claim is needed, they are your
 
 ## How to order from Elaff Trade Co.
 
-We supply frozen poultry and other food to wholesalers, distributors and retailers across the Gulf, the UK, the USA and South Africa, on EXW, FOB or CNF terms. Browse the [Meat & Poultry collection](/collection/meat-poultry) or the wider [frozen foods range](/collection/frozen-foods), then [send us an inquiry](/contact) with the cut, the quantity, your destination port and the certificates you need. Import rules for poultry, including approved plants and health certificates, differ in each country, so tell us your destination first. If you are unsure about the minimum order, read [how to start from one pallet](/blog/import-food-from-one-pallet).
+We supply frozen poultry and other food to wholesalers, distributors and retailers across the Gulf, the UK, the USA and South Africa, on EXW, FOB or CNF terms. Browse the [Meat & Poultry collection](/collection/meat-poultry) or the wider [frozen foods range](/collection/frozen-foods), then [send us an inquiry](/contact) with the cut, the quantity, your destination port and the certificates you need. Import rules for poultry, including approved plants and health certificates, differ in each country, so tell us your destination first. If you are unsure about the minimum order, read [how to start from one pallet](/blog/import-food-from-one-pallet). Buying other frozen proteins? Read our [frozen fish wholesale guide](/blog/frozen-fish-wholesale-importers-guide).
 
 ## Frequently asked questions
 

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ShieldCheck, Package } from 'lucide-react';
+import { ShieldCheck, Package, Stamp, Check, Search, X } from 'lucide-react';
+import useLockBodyScroll from '@/hooks/useLockBodyScroll';
 
 const TABS = [
   { key: 'details', label: 'Product Details' },
@@ -38,12 +39,76 @@ function SectionLabel({ children }) {
   return <h3 className="font-bold text-gray-900 uppercase text-xs tracking-widest mb-3">{children}</h3>;
 }
 
+// Dashed border + slight alternating tilt + a "verified" corner check reads
+// as an ink stamp — a deliberate nod to the customs-stamp motif this site
+// already uses for its SALE/HOT/NEW badges, rather than another generic
+// rounded pill. Cards with an uploaded certificate image open it full-size
+// on click (the badge icon itself is too small to actually read a document).
+function CertificationStamp({ cert, index, onOpen }) {
+  const tilt = index % 2 === 0 ? '-rotate-1' : 'rotate-1';
+  const Tag = cert.image ? 'button' : 'div';
+
+  return (
+    <Tag
+      type={cert.image ? 'button' : undefined}
+      onClick={cert.image ? () => onOpen(cert) : undefined}
+      className={`group relative flex flex-col items-center gap-3 bg-white border-2 border-dashed border-brand-navy/25 rounded-lg px-4 pt-6 pb-4 text-center transition-transform hover:rotate-0 hover:border-brand-navy/40 ${tilt} ${
+        cert.image ? 'cursor-zoom-in' : ''
+      }`}
+    >
+      <span className="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center shadow-sm ring-2 ring-white">
+        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+      </span>
+      <div className="relative w-12 h-12 rounded-full bg-brand-navy/5 border border-brand-navy/15 flex items-center justify-center shrink-0">
+        {cert.image ? (
+          <>
+            <img src={cert.image} alt={cert.name} className="w-7 h-7 object-contain" />
+            <span className="absolute inset-0 rounded-full bg-brand-navy/0 group-hover:bg-brand-navy/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all">
+              <Search className="w-4 h-4 text-white" />
+            </span>
+          </>
+        ) : (
+          <Stamp className="w-5 h-5 text-brand-navy" />
+        )}
+      </div>
+      <p className="text-xs font-bold text-brand-navy uppercase tracking-wide leading-snug">{cert.name}</p>
+    </Tag>
+  );
+}
+
+function CertificationLightbox({ cert, onClose }) {
+  useLockBodyScroll(Boolean(cert));
+  if (!cert) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div data-lenis-prevent className="relative z-10 max-w-3xl w-full max-h-[90vh] flex flex-col items-center">
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute -top-11 right-0 sm:-right-11 sm:top-0 p-2 text-white/80 hover:text-white transition-colors"
+        >
+          <X className="w-6 h-6" />
+        </button>
+        <img
+          src={cert.image}
+          alt={cert.name}
+          className="max-w-full max-h-[75vh] w-auto h-auto object-contain rounded-lg shadow-2xl bg-white"
+        />
+        <p className="mt-4 text-sm font-bold text-white uppercase tracking-wide text-center">{cert.name}</p>
+      </div>
+    </div>
+  );
+}
+
 function specValue(specifications, keyword) {
   return specifications?.find((s) => s.label.toLowerCase().includes(keyword))?.value;
 }
 
 export default function ProductProfileTabs({ product, company }) {
   const [activeTab, setActiveTab] = useState('details');
+  const [lightboxCert, setLightboxCert] = useState(null);
 
   const packagingValue = specValue(product.specifications, 'packag');
   const lifestyleImage = product.images?.[1] || product.images?.[0];
@@ -182,19 +247,9 @@ export default function ProductProfileTabs({ product, company }) {
           <div>
             <SectionLabel>Certifications</SectionLabel>
             {company?.certifications?.length > 0 ? (
-              <div className="flex flex-wrap gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 pt-1">
                 {company.certifications.map((c, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-2.5 bg-slate-50 border border-gray-200 rounded-xl px-4 py-3"
-                  >
-                    {c.image ? (
-                      <img src={c.image} alt={c.name} className="w-8 h-8 object-contain shrink-0" />
-                    ) : (
-                      <ShieldCheck className="w-5 h-5 text-brand-green shrink-0" />
-                    )}
-                    <span className="text-sm font-bold text-gray-800">{c.name}</span>
-                  </div>
+                  <CertificationStamp key={i} cert={c} index={i} onOpen={setLightboxCert} />
                 ))}
               </div>
             ) : (
@@ -247,6 +302,8 @@ export default function ProductProfileTabs({ product, company }) {
           </div>
         )}
       </div>
+
+      <CertificationLightbox cert={lightboxCert} onClose={() => setLightboxCert(null)} />
     </div>
   );
 }
