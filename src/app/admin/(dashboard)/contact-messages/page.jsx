@@ -1,13 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Trash2, Mail, Phone, Search } from 'lucide-react';
-
-const STATUS_STYLES = {
-  new: 'bg-amber-50 text-brand-amber',
-  read: 'bg-blue-50 text-blue-600',
-  closed: 'bg-gray-100 text-gray-500',
-};
+import { Trash2, Mail, Phone, Search, ChevronRight } from 'lucide-react';
+import ContactMessageDrawer, { CONTACT_STATUS_STYLES as STATUS_STYLES } from '@/components/admin/ContactMessageDrawer';
+import { getCountryName } from '@/lib/phone.mjs';
 
 const STATUS_TABS = [
   { value: 'all', label: 'All' },
@@ -22,6 +18,7 @@ function matchesSearch(msg, query) {
   return (
     msg.name.toLowerCase().includes(q) ||
     msg.email.toLowerCase().includes(q) ||
+    (msg.phone || '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ||
     msg.message.toLowerCase().includes(q)
   );
 }
@@ -31,6 +28,7 @@ function StatusSelect({ message, onChange }) {
     <select
       value={message.status}
       onChange={(e) => onChange(message._id, e.target.value)}
+      onClick={(e) => e.stopPropagation()}
       className={`text-xs font-bold uppercase px-2 py-1.5 rounded-lg border-0 outline-none cursor-pointer ${STATUS_STYLES[message.status]}`}
     >
       <option value="new">New</option>
@@ -46,6 +44,7 @@ export default function AdminContactMessagesPage() {
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
 
   async function load() {
     setLoading(true);
@@ -75,14 +74,23 @@ export default function AdminContactMessagesPage() {
   }
 
   async function handleDelete(id) {
-    if (!confirm('Delete this message?')) return;
+    if (!confirm('Delete this message? This cannot be undone.')) return;
     setError('');
     const res = await fetch(`/api/contact/${id}`, { method: 'DELETE' });
     if (!res.ok) {
       setError('Could not delete message');
       return;
     }
+    setSelectedId(null);
     load();
+  }
+
+  const selected = useMemo(() => messages.find((m) => m._id === selectedId) || null, [messages, selectedId]);
+
+  // Opening an unread message marks it as read, like an inbox.
+  function openMessage(m) {
+    setSelectedId(m._id);
+    if (m.status === 'new') handleStatusChange(m._id, 'read');
   }
 
   const counts = useMemo(
@@ -136,7 +144,7 @@ export default function AdminContactMessagesPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, email, message..."
+            placeholder="Search name, email, phone, message..."
             className="w-full border border-gray-200 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-brand-navy bg-white"
           />
         </div>
@@ -171,13 +179,28 @@ export default function AdminContactMessagesPage() {
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {filtered.map((m) => (
-                    <tr key={m._id} className="align-top">
+                    <tr
+                      key={m._id}
+                      onClick={() => openMessage(m)}
+                      onKeyDown={(e) => e.key === 'Enter' && openMessage(m)}
+                      tabIndex={0}
+                      className={`align-top cursor-pointer hover:bg-slate-50 focus:bg-slate-50 outline-none transition-colors ${
+                        m.status === 'new' ? 'bg-amber-50/30' : ''
+                      }`}
+                    >
                       <td className="px-5 py-3">
                         <p className="font-semibold text-gray-800">{m.name}</p>
                         <p className="text-xs text-gray-500">{m.email}</p>
-                        {m.phone && <p className="text-xs text-gray-400">{m.phone}</p>}
+                        {m.phone && (
+                          <p className="text-xs text-gray-400">
+                            {m.phone}
+                            {m.phoneCountry && ` · ${getCountryName(m.phoneCountry)}`}
+                          </p>
+                        )}
                       </td>
-                      <td className="px-5 py-3 text-gray-600 text-xs max-w-md leading-relaxed">{m.message}</td>
+                      <td className="px-5 py-3 text-gray-600 text-xs max-w-md leading-relaxed">
+                        <p className="line-clamp-2">{m.message}</p>
+                      </td>
                       <td className="px-5 py-3 text-gray-500 text-xs whitespace-nowrap">
                         {new Date(m.createdAt).toLocaleDateString()}
                       </td>
@@ -185,7 +208,7 @@ export default function AdminContactMessagesPage() {
                         <StatusSelect message={m} onChange={handleStatusChange} />
                       </td>
                       <td className="px-5 py-3">
-                        <div className="flex justify-end items-center gap-1">
+                        <div className="flex justify-end items-center gap-1" onClick={(e) => e.stopPropagation()}>
                           <a
                             href={`mailto:${m.email}`}
                             className="p-2 text-gray-500 hover:text-brand-navy hover:bg-slate-50 rounded-lg transition-colors"
@@ -200,6 +223,7 @@ export default function AdminContactMessagesPage() {
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
+                          <ChevronRight className="w-4 h-4 text-gray-300" aria-hidden />
                         </div>
                       </td>
                     </tr>
@@ -212,7 +236,11 @@ export default function AdminContactMessagesPage() {
           {/* Mobile cards */}
           <div className="md:hidden space-y-3">
             {filtered.map((m) => (
-              <div key={m._id} className="bg-white border border-gray-200 rounded-xl p-4">
+              <div
+                key={m._id}
+                onClick={() => openMessage(m)}
+                className="bg-white border border-gray-200 rounded-xl p-4 cursor-pointer active:bg-slate-50"
+              >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">
                     <p className="font-semibold text-gray-800 truncate">{m.name}</p>
@@ -226,11 +254,11 @@ export default function AdminContactMessagesPage() {
                   <StatusSelect message={m} onChange={handleStatusChange} />
                 </div>
 
-                <p className="text-xs text-gray-500 leading-relaxed">{m.message}</p>
+                <p className="text-xs text-gray-500 leading-relaxed line-clamp-3">{m.message}</p>
 
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
                   <span className="text-[11px] text-gray-400">{new Date(m.createdAt).toLocaleDateString()}</span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                     <a
                       href={`mailto:${m.email}`}
                       className="p-2 text-gray-500 hover:text-brand-navy hover:bg-slate-50 rounded-lg transition-colors"
@@ -252,6 +280,13 @@ export default function AdminContactMessagesPage() {
           </div>
         </>
       )}
+
+      <ContactMessageDrawer
+        message={selected}
+        onClose={() => setSelectedId(null)}
+        onStatusChange={handleStatusChange}
+        onDelete={handleDelete}
+      />
     </div>
   );
 }

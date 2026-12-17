@@ -16,7 +16,7 @@ function newId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
-function getVisitorId() {
+export function getVisitorId() {
   try {
     let id = localStorage.getItem(VISITOR_KEY);
     if (!id) {

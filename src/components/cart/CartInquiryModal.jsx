@@ -5,6 +5,7 @@ import { X, Trash2 } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
 import { trackEvent } from '@/lib/analytics';
+import { collectClientContext } from '@/lib/leadClient';
 
 export default function CartInquiryModal({ isOpen, onClose }) {
   const { items, removeItem, updateQuantity, clearCart } = useCart();
@@ -45,6 +46,8 @@ export default function CartInquiryModal({ isOpen, onClose }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          source: 'cart',
+          client: collectClientContext(),
           items: items.map((item) => ({
             productTitle: item.title,
             productSlug: item.slug,

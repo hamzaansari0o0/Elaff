@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { href: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/admin/products', label: 'Products', icon: Package },
   { href: '/admin/collections', label: 'Collections', icon: FolderTree },
-  { href: '/admin/inquiries', label: 'Inquiries', icon: Mail },
+  { href: '/admin/inquiries', label: 'Leads', icon: Mail },
   { href: '/admin/contact-messages', label: 'Contact Messages', icon: MessageSquare },
   { href: '/admin/subscribers', label: 'Subscribers', icon: AtSign },
   { href: '/admin/settings', label: 'Company Settings', icon: Building2 },

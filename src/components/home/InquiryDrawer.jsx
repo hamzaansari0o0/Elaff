@@ -1,9 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { X, Send, CircleCheckBig, Loader2 } from 'lucide-react';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
 import { trackEvent } from '@/lib/analytics';
+import PhoneField from '@/components/ui/PhoneField';
+import { validatePhone } from '@/lib/phone.mjs';
+import { collectClientContext, detectCountry } from '@/lib/leadClient';
 
 const VOLUME_PLACEHOLDER = 'e.g. 5 tons / month, 2 x 20ft containers, 1,000 cartons';
 
@@ -14,15 +17,24 @@ const VOLUME_PLACEHOLDER = 'e.g. 5 tons / month, 2 x 20ft containers, 1,000 cart
 // of introducing a new one.
 export default function InquiryDrawer({ isOpen, onClose, categories = [] }) {
   const [formData, setFormData] = useState({ name: '', email: '', category: '', volume: '', message: '' });
+  const [phone, setPhone] = useState('');
+  // null = the visitor has not picked one yet, so the browser-language guess is used.
+  const [pickedCountry, setPickedCountry] = useState(null);
+  const [phoneChecked, setPhoneChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
 
   useLockBodyScroll(isOpen);
 
+  // Only read while open (after hydration), so server and client markup never disagree.
+  const guessedCountry = useMemo(() => (isOpen ? detectCountry() : ''), [isOpen]);
+  const phoneCountry = pickedCountry ?? guessedCountry;
+
   useEffect(() => {
     if (isOpen) trackEvent('inquiry_open', { from: 'drawer' });
   }, [isOpen]);
+
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -35,6 +47,8 @@ export default function InquiryDrawer({ isOpen, onClose, categories = [] }) {
       setTimeout(() => {
         setIsSuccess(false);
         setFormData({ name: '', email: '', category: '', volume: '', message: '' });
+        setPhone('');
+        setPhoneChecked(false);
       }, 300);
     }
   }
@@ -42,6 +56,9 @@ export default function InquiryDrawer({ isOpen, onClose, categories = [] }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+
+    setPhoneChecked(true);
+    if (!validatePhone(phoneCountry, phone).ok) return;
 
     setIsSubmitting(true);
     try {
@@ -51,7 +68,11 @@ export default function InquiryDrawer({ isOpen, onClose, categories = [] }) {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone,
+          phoneCountry,
           message: formData.message,
+          source: 'home-drawer',
+          client: collectClientContext(),
           items: [
             {
               productTitle: formData.category,
@@ -165,6 +186,20 @@ export default function InquiryDrawer({ isOpen, onClose, categories = [] }) {
                   onChange={handleChange}
                   className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-brand-cta transition-colors"
                   placeholder="you@company.com"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-white/50 uppercase tracking-wide mb-1.5">
+                  Phone Number *
+                </label>
+                <PhoneField
+                  required
+                  country={phoneCountry}
+                  onCountryChange={setPickedCountry}
+                  value={phone}
+                  onChange={setPhone}
+                  showError={phoneChecked}
                 />
               </div>
 

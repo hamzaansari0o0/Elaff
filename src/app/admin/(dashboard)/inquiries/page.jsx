@@ -2,13 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Trash2, Mail, Phone, Search } from 'lucide-react';
-
-const STATUS_STYLES = {
-  new: 'bg-amber-50 text-brand-amber',
-  contacted: 'bg-blue-50 text-blue-600',
-  closed: 'bg-gray-100 text-gray-500',
-};
+import { Trash2, Mail, Phone, Search, ChevronRight } from 'lucide-react';
+import InquiryDetailDrawer, { SOURCE_LABELS, STATUS_STYLES } from '@/components/admin/InquiryDetailDrawer';
+import { getCountryName } from '@/lib/phone.mjs';
 
 const STATUS_TABS = [
   { value: 'all', label: 'All' },
@@ -23,6 +19,8 @@ function matchesSearch(inquiry, query) {
   return (
     inquiry.name.toLowerCase().includes(q) ||
     inquiry.email.toLowerCase().includes(q) ||
+    (inquiry.phone || '').replace(/\s/g, '').includes(q.replace(/\s/g, '')) ||
+    (inquiry.context?.ipCountry || '').toLowerCase() === q ||
     (inquiry.items || []).some((item) => item.productTitle.toLowerCase().includes(q))
   );
 }
@@ -32,6 +30,7 @@ function StatusSelect({ inquiry, onChange }) {
     <select
       value={inquiry.status}
       onChange={(e) => onChange(inquiry._id, e.target.value)}
+      onClick={(e) => e.stopPropagation()}
       className={`text-xs font-bold uppercase px-2 py-1.5 rounded-lg border-0 outline-none cursor-pointer ${STATUS_STYLES[inquiry.status]}`}
     >
       <option value="new">New</option>
@@ -67,6 +66,7 @@ export default function AdminInquiriesPage() {
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [search, setSearch] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
 
   async function load() {
     setLoading(true);
@@ -95,15 +95,18 @@ export default function AdminInquiriesPage() {
   }
 
   async function handleDelete(id) {
-    if (!confirm('Delete this inquiry?')) return;
+    if (!confirm('Delete this lead? This cannot be undone.')) return;
     setError('');
     const res = await fetch(`/api/inquiries/${id}`, { method: 'DELETE' });
     if (!res.ok) {
       setError('Could not delete inquiry');
       return;
     }
+    setSelectedId(null);
     load();
   }
+
+  const selected = useMemo(() => inquiries.find((i) => i._id === selectedId) || null, [inquiries, selectedId]);
 
   const counts = useMemo(
     () => ({
@@ -126,7 +129,7 @@ export default function AdminInquiriesPage() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <h1 className="font-fraunces text-2xl font-black text-gray-900">Inquiries</h1>
+        <h1 className="font-fraunces text-2xl font-black text-gray-900">Leads</h1>
         {counts.new > 0 && (
           <span className="bg-brand-amber text-white text-xs font-bold px-2.5 py-1 rounded-full">
             {counts.new} New
@@ -156,7 +159,7 @@ export default function AdminInquiriesPage() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, email, product..."
+            placeholder="Search name, email, phone, product..."
             className="w-full border border-gray-200 rounded-xl pl-9 pr-3 py-2.5 text-sm outline-none focus:border-brand-navy bg-white"
           />
         </div>
@@ -172,7 +175,7 @@ export default function AdminInquiriesPage() {
         <div className="bg-white border border-gray-200 rounded-xl p-6 text-sm text-gray-500">Loading...</div>
       ) : filtered.length === 0 ? (
         <div className="bg-white border border-gray-200 rounded-xl p-6 text-sm text-gray-500">
-          {inquiries.length === 0 ? 'No inquiries yet.' : 'No inquiries match this filter.'}
+          {inquiries.length === 0 ? 'No leads yet.' : 'No leads match this filter.'}
         </div>
       ) : (
         <>
@@ -184,7 +187,7 @@ export default function AdminInquiriesPage() {
                   <tr>
                     <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Customer</th>
                     <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Products</th>
-                    <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Message</th>
+                    <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Source</th>
                     <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Date</th>
                     <th className="text-left font-bold text-gray-500 uppercase text-xs px-5 py-3">Status</th>
                     <th className="text-right font-bold text-gray-500 uppercase text-xs px-5 py-3">Actions</th>
@@ -192,7 +195,13 @@ export default function AdminInquiriesPage() {
                 </thead>
                 <tbody className="divide-y divide-gray-100">
                   {filtered.map((inq) => (
-                    <tr key={inq._id} className="align-top">
+                    <tr
+                      key={inq._id}
+                      onClick={() => setSelectedId(inq._id)}
+                      onKeyDown={(e) => e.key === 'Enter' && setSelectedId(inq._id)}
+                      tabIndex={0}
+                      className="align-top cursor-pointer hover:bg-slate-50 focus:bg-slate-50 outline-none transition-colors"
+                    >
                       <td className="px-5 py-3">
                         <p className="font-semibold text-gray-800">{inq.name}</p>
                         <p className="text-xs text-gray-500">{inq.email}</p>
@@ -201,7 +210,12 @@ export default function AdminInquiriesPage() {
                       <td className="px-5 py-3">
                         <ItemsList items={inq.items} />
                       </td>
-                      <td className="px-5 py-3 text-gray-500 text-xs max-w-xs">{inq.message || '—'}</td>
+                      <td className="px-5 py-3 text-xs">
+                        <p className="text-gray-700 font-semibold">{SOURCE_LABELS[inq.source] || '—'}</p>
+                        {inq.context?.ipCountry && (
+                          <p className="text-gray-400">{getCountryName(inq.context.ipCountry)}</p>
+                        )}
+                      </td>
                       <td className="px-5 py-3 text-gray-500 text-xs whitespace-nowrap">
                         {new Date(inq.createdAt).toLocaleDateString()}
                       </td>
@@ -209,7 +223,7 @@ export default function AdminInquiriesPage() {
                         <StatusSelect inquiry={inq} onChange={handleStatusChange} />
                       </td>
                       <td className="px-5 py-3">
-                        <div className="flex justify-end items-center gap-1">
+                        <div className="flex justify-end items-center gap-1" onClick={(e) => e.stopPropagation()}>
                           <a
                             href={`mailto:${inq.email}`}
                             className="p-2 text-gray-500 hover:text-brand-navy hover:bg-slate-50 rounded-lg transition-colors"
@@ -220,10 +234,11 @@ export default function AdminInquiriesPage() {
                           <button
                             onClick={() => handleDelete(inq._id)}
                             className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                            aria-label="Delete inquiry"
+                            aria-label="Delete lead"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
+                          <ChevronRight className="w-4 h-4 text-gray-300" aria-hidden />
                         </div>
                       </td>
                     </tr>
@@ -236,7 +251,11 @@ export default function AdminInquiriesPage() {
           {/* Mobile cards */}
           <div className="md:hidden space-y-3">
             {filtered.map((inq) => (
-              <div key={inq._id} className="bg-white border border-gray-200 rounded-xl p-4">
+              <div
+                key={inq._id}
+                onClick={() => setSelectedId(inq._id)}
+                className="bg-white border border-gray-200 rounded-xl p-4 cursor-pointer active:bg-slate-50"
+              >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">
                     <p className="font-semibold text-gray-800 truncate">{inq.name}</p>
@@ -256,7 +275,7 @@ export default function AdminInquiriesPage() {
 
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
                   <span className="text-[11px] text-gray-400">{new Date(inq.createdAt).toLocaleDateString()}</span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                     <a
                       href={`mailto:${inq.email}`}
                       className="p-2 text-gray-500 hover:text-brand-navy hover:bg-slate-50 rounded-lg transition-colors"
@@ -267,7 +286,7 @@ export default function AdminInquiriesPage() {
                     <button
                       onClick={() => handleDelete(inq._id)}
                       className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                      aria-label="Delete inquiry"
+                      aria-label="Delete lead"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -278,6 +297,13 @@ export default function AdminInquiriesPage() {
           </div>
         </>
       )}
+
+      <InquiryDetailDrawer
+        inquiry={selected}
+        onClose={() => setSelectedId(null)}
+        onStatusChange={handleStatusChange}
+        onDelete={handleDelete}
+      />
     </div>
   );
 }

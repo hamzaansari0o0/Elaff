@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Check, Send } from 'lucide-react';
 import RevealText from '@/components/ui/RevealText';
 import { trackEvent } from '@/lib/analytics';
+import PhoneField from '@/components/ui/PhoneField';
+import { validatePhone } from '@/lib/phone.mjs';
+import { collectClientContext, detectCountry } from '@/lib/leadClient';
 
 const MESSAGE_LIMIT = 1000;
 
@@ -35,7 +38,14 @@ const MESSAGE_TEMPLATES = [
 ];
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [phone, setPhone] = useState('');
+  // null = visitor has not picked one, so the browser-language guess is used. The guess is
+  // read through useSyncExternalStore so server and client markup agree during hydration.
+  const [pickedCountry, setPickedCountry] = useState(null);
+  const guessedCountry = useSyncExternalStore(() => () => {}, detectCountry, () => '');
+  const phoneCountry = pickedCountry ?? guessedCountry;
+  const [phoneChecked, setPhoneChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -50,12 +60,15 @@ export default function ContactForm() {
     e.preventDefault();
     setError('');
 
+    setPhoneChecked(true);
+    if (!validatePhone(phoneCountry, phone).ok) return;
+
     setIsSubmitting(true);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, phone, phoneCountry, client: collectClientContext() }),
       });
 
       if (!res.ok) {
@@ -65,8 +78,9 @@ export default function ContactForm() {
 
       setIsSuccess(true);
       trackEvent('contact_submit');
-      setFormData({ name: '', email: '', phone: '', message: '' });
-      setAgreed(false);
+      setFormData({ name: '', email: '', message: '' });
+      setPhone('');
+      setPhoneChecked(false);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -132,14 +146,15 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1">Phone</label>
-          <input
-            type="tel"
-            name="phone"
-            value={formData.phone}
-            onChange={handleChange}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-navy"
-            placeholder="+1 (555) 000-0000"
+          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mb-1">Phone Number *</label>
+          <PhoneField
+            theme="light"
+            required
+            country={phoneCountry}
+            onCountryChange={setPickedCountry}
+            value={phone}
+            onChange={setPhone}
+            showError={phoneChecked}
           />
         </div>
 

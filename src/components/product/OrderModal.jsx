@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { X, ChevronDown } from 'lucide-react';
 import useLockBodyScroll from '@/hooks/useLockBodyScroll';
 import { trackEvent } from '@/lib/analytics';
+import { collectClientContext } from '@/lib/leadClient';
 
 const UNITS = ['Cartons', 'Pallets', 'Tons', 'Kg', 'Pieces', 'Containers', 'Other'];
 
@@ -127,6 +128,8 @@ export default function OrderModal({ isOpen, onClose, product, company }) {
           email: formData.email,
           phone: formData.phone,
           message,
+          source: 'product',
+          client: collectClientContext(),
           items: [{ productTitle: product.title, productSlug: product.slug, quantity }],
         }),
       });

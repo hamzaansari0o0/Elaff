@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
+import { rememberFirstTouch } from '@/lib/leadClient';
 
 const DEPTHS = [25, 50, 75, 100];
 
@@ -17,6 +18,7 @@ export default function AnalyticsTracker() {
     // (Only the pageview is guarded — the scroll listener below must still re-attach.)
     if (lastPathRef.current !== pathname) {
       lastPathRef.current = pathname;
+      rememberFirstTouch();
       trackEvent('pageview', {}, pathname);
     }
 

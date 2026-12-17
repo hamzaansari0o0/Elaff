@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Clock, BadgeDollarSign, ShieldCheck, ShoppingCart, Check, Send } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { trackEvent } from '@/lib/analytics';
+import { collectClientContext } from '@/lib/leadClient';
 
 const MESSAGE_LIMIT = 1000;
 
@@ -40,6 +41,8 @@ export default function InlineInquiryForm({ product, companyName, price }) {
           name: formData.name,
           email: formData.email,
           message: formData.message,
+          source: 'product',
+          client: collectClientContext(),
           items: [{ productTitle: product.title, productSlug: product.slug, quantity: 'Please advise' }],
         }),
       });

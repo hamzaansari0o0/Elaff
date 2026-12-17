@@ -3,6 +3,11 @@ import { connectDB } from '@/lib/mongodb';
 import { requireAdmin } from '@/lib/auth';
 import ContactMessage from '@/models/ContactMessage';
 import { sendMail } from '@/lib/mailer';
+import { getCountryName } from '@/lib/phone.mjs';
+import { normalizeLeadPhone } from '@/lib/leadPhone.mjs';
+import { buildLeadContext } from '@/lib/leadContext.mjs';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function buildNotificationEmail(msg, adminUrl) {
   const html = `
@@ -14,7 +19,7 @@ function buildNotificationEmail(msg, adminUrl) {
         <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
           <tr><td style="padding:4px 0;font-size:13px;color:#64748B;width:90px;">Name</td><td style="padding:4px 0;font-size:13px;color:#0F172A;font-weight:bold;">${msg.name}</td></tr>
           <tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Email</td><td style="padding:4px 0;font-size:13px;color:#0F172A;"><a href="mailto:${msg.email}" style="color:#0D9488;">${msg.email}</a></td></tr>
-          ${msg.phone ? `<tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Phone</td><td style="padding:4px 0;font-size:13px;color:#0F172A;">${msg.phone}</td></tr>` : ''}
+          ${msg.phone ? `<tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Phone</td><td style="padding:4px 0;font-size:13px;color:#0F172A;">${msg.phone}${msg.phoneCountry ? ` (${getCountryName(msg.phoneCountry)})` : ''}</td></tr>` : ''}
         </table>
         <p style="font-size:12px;font-weight:bold;color:#64748B;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 6px;">Message</p>
         <p style="font-size:13px;color:#334155;line-height:1.5;margin:0 0 16px;white-space:pre-line;">${msg.message}</p>
@@ -37,11 +42,21 @@ export async function POST(request) {
     return NextResponse.json({ error: 'name, email and message are required' }, { status: 400 });
   }
 
+  if (!EMAIL_RE.test(String(body.email).trim())) {
+    return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+  }
+
+  const phone = normalizeLeadPhone(body);
+  if (!phone.ok) {
+    return NextResponse.json({ error: phone.error, field: 'phone' }, { status: 400 });
+  }
+
   const contactMessage = await ContactMessage.create({
-    name: body.name,
-    email: body.email,
-    phone: body.phone || '',
-    message: body.message,
+    name: String(body.name).trim().slice(0, 120),
+    email: String(body.email).trim().slice(0, 200),
+    ...phone.fields,
+    message: String(body.message).slice(0, 3000),
+    context: buildLeadContext(request.headers, body.client),
   });
 
   // Awaited so serverless runtimes don't freeze the function before the email goes out.

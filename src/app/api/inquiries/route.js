@@ -3,6 +3,13 @@ import { connectDB } from '@/lib/mongodb';
 import { requireAdmin } from '@/lib/auth';
 import Inquiry from '@/models/Inquiry';
 import { sendMail } from '@/lib/mailer';
+import { getCountryName } from '@/lib/phone.mjs';
+import { normalizeLeadPhone } from '@/lib/leadPhone.mjs';
+import { buildLeadContext } from '@/lib/leadContext.mjs';
+
+const SOURCES = new Set(['home-drawer', 'cart', 'product']);
+const SOURCE_LABELS = { 'home-drawer': 'Home page form', cart: 'Cart quote request', product: 'Product page' };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function buildNotificationEmail(inquiry, adminUrl) {
   const itemRows = inquiry.items
@@ -24,7 +31,8 @@ function buildNotificationEmail(inquiry, adminUrl) {
         <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
           <tr><td style="padding:4px 0;font-size:13px;color:#64748B;width:90px;">Name</td><td style="padding:4px 0;font-size:13px;color:#0F172A;font-weight:bold;">${inquiry.name}</td></tr>
           <tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Email</td><td style="padding:4px 0;font-size:13px;color:#0F172A;"><a href="mailto:${inquiry.email}" style="color:#0D9488;">${inquiry.email}</a></td></tr>
-          ${inquiry.phone ? `<tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Phone</td><td style="padding:4px 0;font-size:13px;color:#0F172A;">${inquiry.phone}</td></tr>` : ''}
+          ${inquiry.phone ? `<tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Phone</td><td style="padding:4px 0;font-size:13px;color:#0F172A;">${inquiry.phone}${inquiry.phoneCountry ? ` (${getCountryName(inquiry.phoneCountry)})` : ''}</td></tr>` : ''}
+          ${inquiry.source && SOURCE_LABELS[inquiry.source] ? `<tr><td style="padding:4px 0;font-size:13px;color:#64748B;">Source</td><td style="padding:4px 0;font-size:13px;color:#0F172A;">${SOURCE_LABELS[inquiry.source]}</td></tr>` : ''}
         </table>
 
         <p style="font-size:12px;font-weight:bold;color:#64748B;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 8px;">Products</p>
@@ -64,6 +72,9 @@ export async function POST(request) {
   if (!body.name || !body.email || !Array.isArray(body.items) || body.items.length === 0) {
     return NextResponse.json({ error: 'name, email and at least one item are required' }, { status: 400 });
   }
+  if (!EMAIL_RE.test(String(body.email).trim())) {
+    return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+  }
 
   const items = body.items.map((item) => ({
     productTitle: item.productTitle,
@@ -75,12 +86,21 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Each item needs a productTitle and quantity' }, { status: 400 });
   }
 
+  // The home page form sends a country code, so its number is validated strictly; other forms
+  // still send free text, which is kept as typed (see lib/leadPhone.mjs).
+  const phone = normalizeLeadPhone(body);
+  if (!phone.ok) {
+    return NextResponse.json({ error: phone.error, field: 'phone' }, { status: 400 });
+  }
+
   const inquiry = await Inquiry.create({
-    name: body.name,
-    email: body.email,
-    phone: body.phone || '',
-    message: body.message || '',
+    name: String(body.name).trim().slice(0, 120),
+    email: String(body.email).trim().slice(0, 200),
+    ...phone.fields,
+    message: String(body.message || '').slice(0, 3000),
     items,
+    source: SOURCES.has(body.source) ? body.source : '',
+    context: buildLeadContext(request.headers, body.client),
   });
 
   // Awaited so serverless runtimes don't freeze the function before the email goes out.
