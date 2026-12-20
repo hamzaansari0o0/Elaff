@@ -9,10 +9,10 @@ import GlobalReach from '@/components/home/GlobalReach';
 import { getProductsByTag, getAllCollections, getCategoryCards, getHomeBrands, toCardShape } from '@/lib/products';
 import { pickHomeCategories } from '@/lib/homeCategories';
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/seo';
-import FaqSection from '@/components/seo/FaqSection';
+import ReviewsSection from '@/components/reviews/ReviewsSection';
+import { getPublicReviews } from '@/lib/reviewsData';
 import AnswerBlock from '@/components/seo/AnswerBlock';
 import { homeAnswer } from '@/lib/answerBlocks';
-import { siteFaqs } from '@/lib/faqs';
 
 // No title on purpose: the home page uses the root layout's default title.
 export const metadata = pageMetadata({ description: SITE_DESCRIPTION, path: '/' });
@@ -22,13 +22,14 @@ export const metadata = pageMetadata({ description: SITE_DESCRIPTION, path: '/' 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [onSale, weeklyFeatured, bestsellers, collections, categoryCards, brands] = await Promise.all([
+  const [onSale, weeklyFeatured, bestsellers, collections, categoryCards, brands, reviews] = await Promise.all([
     getProductsByTag('onSale'),
     getProductsByTag('weeklyFeatured'),
     getProductsByTag('bestseller'),
     getAllCollections(),
     getCategoryCards(),
     getHomeBrands(),
+    getPublicReviews({ page: 1 }),
   ]);
 
   const LATEST_ON_SALE = onSale.map(toCardShape);
@@ -101,10 +102,8 @@ export default async function Home() {
       {/* Discover our brands — logos of the brands the catalogue carries, each linking to that brand's products */}
       <BrandTiles brands={brands} />
 
-      {/* FAQ — restates facts already on the site (see lib/faqs.js) */}
-      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-        <FaqSection items={siteFaqs('home')} path="/" />
-      </div>
+      {/* Customer reviews — approved reviews only, 10 per page (see lib/reviewsData.js) */}
+      <ReviewsSection initial={reviews} />
 
       {/* Global Reach */}
       <GlobalReach />

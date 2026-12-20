@@ -6,7 +6,7 @@ import { parseUserAgent, classifySource } from '@/lib/analyticsMetrics.mjs';
 
 const ALLOWED_TYPES = new Set([
   'pageview', 'product_view', 'add_to_cart', 'inquiry_open', 'inquiry_submit', 'contact_submit',
-  'newsletter_signup', 'whatsapp_click', 'chatbot_open', 'search', 'scroll_depth',
+  'newsletter_signup', 'review_submit', 'review_open', 'whatsapp_click', 'chatbot_open', 'search', 'scroll_depth',
 ]);
 const ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 const MAX_META_CHARS = 500;

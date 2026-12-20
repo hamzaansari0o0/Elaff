@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BarChart3, LayoutDashboard, Package, FolderTree, Mail, MessageSquare, AtSign, Building2, LogOut, Menu, X } from 'lucide-react';
+import { BarChart3, LayoutDashboard, Package, FolderTree, Mail, MessageSquare, Star, AtSign, Building2, LogOut, Menu, X } from 'lucide-react';
 import { startRouteLoading } from '@/lib/routeLoading';
 
 const NAV_ITEMS = [
@@ -13,6 +13,7 @@ const NAV_ITEMS = [
   { href: '/admin/collections', label: 'Collections', icon: FolderTree },
   { href: '/admin/inquiries', label: 'Leads', icon: Mail },
   { href: '/admin/contact-messages', label: 'Contact Messages', icon: MessageSquare },
+  { href: '/admin/reviews', label: 'Reviews', icon: Star },
   { href: '/admin/subscribers', label: 'Subscribers', icon: AtSign },
   { href: '/admin/settings', label: 'Company Settings', icon: Building2 },
 ];

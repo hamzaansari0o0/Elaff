@@ -11,6 +11,8 @@ cloudinary.config({
 export default cloudinary;
 
 export const UPLOAD_ROOT = 'elaff-products';
+// Customer review photos live in their own root so they never mix with catalogue media.
+export const REVIEW_ROOT = 'elaff-reviews';
 
 // Cloudinary creates folders implicitly from the `folder` path on upload —
 // there's no separate "create folder" call. Filing each product's images
@@ -24,10 +26,10 @@ export function productImageFolder(collectionName) {
 
 // Derives a Cloudinary public_id from one of our own delivery URLs, e.g.
 // https://res.cloudinary.com/<cloud>/image/upload/v169.../elaff-products/frozen-food/abc123.png
-// -> "elaff-products/frozen-food/abc123". Only matches our own upload root, so it
+// -> "elaff-products/frozen-food/abc123". Only matches our own upload roots (products and review photos), so it
 // can't be used to delete arbitrary Cloudinary assets from other folders/accounts.
 export function publicIdFromUrl(url) {
-  const match = url.match(new RegExp(`/upload/(?:v\\d+/)?(${UPLOAD_ROOT}/[^.]+)\\.[a-zA-Z0-9]+(?:\\?.*)?$`));
+  const match = url.match(new RegExp(`/upload/(?:v\\d+/)?((?:${UPLOAD_ROOT}|${REVIEW_ROOT})/[^.]+)\\.[a-zA-Z0-9]+(?:\\?.*)?$`));
   return match ? match[1] : null;
 }
 
