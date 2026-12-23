@@ -42,7 +42,7 @@ export default async function StorefrontLayout({ children }) {
         <SmoothScroll>
           <Header companySettings={companySettings} collections={collections} />
           {children}
-          <Footer collections={footerCollections} />
+          <Footer collections={footerCollections} email={companySettings.email} />
         </SmoothScroll>
 
         {/* Floating WhatsApp button (bottom-right). The AI chatbot is still switched off; to bring it

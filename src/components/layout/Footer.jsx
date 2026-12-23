@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { Phone, MapPin, MessageCircle } from 'lucide-react';
-import { PHONE_DISPLAY, telHref, buildWhatsAppLink } from '@/lib/contactInfo';
+import { Phone, MapPin, MessageCircle, Mail } from 'lucide-react';
+import { PHONE_DISPLAY, EMAIL_DEFAULT, telHref, buildWhatsAppLink } from '@/lib/contactInfo';
 import RevealText from '@/components/ui/RevealText';
 
 // `collections` is a short list of { title, slug } for the "Shop Easy" column —
 // see lib/footerLinks.js for how it is chosen.
-export default function Footer({ collections = [] }) {
+export default function Footer({ collections = [], email: emailProp }) {
+  const email = emailProp || EMAIL_DEFAULT;
   return (
     <footer className="bg-brand-navy text-white pt-12 pb-6 mt-16">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 text-xs">
@@ -59,6 +60,10 @@ export default function Footer({ collections = [] }) {
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-amber-400" />
               <span><strong>TEL:</strong>{' '}<a href={telHref()} className="hover:underline">{PHONE_DISPLAY}</a></span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4 text-amber-400" />
+              <span><strong>EMAIL:</strong>{' '}<a href={`mailto:${email}`} className="hover:underline break-all">{email}</a></span>
             </div>
             <div className="flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-amber-400" />

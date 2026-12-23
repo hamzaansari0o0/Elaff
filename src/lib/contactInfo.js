@@ -6,6 +6,8 @@ export const PHONE_DISPLAY = '+1 (782) 900-0678';
 export const PHONE_TEL = '+17829000678'; // for tel: links
 export const WHATSAPP_DIGITS = '17829000678'; // for wa.me links (country code + number, digits only)
 
+export const EMAIL_DEFAULT = 'info@elafftradingco.com'; // fallback when Company Settings has no email
+
 export const WHATSAPP_GREETING = "Hi! I'd like to know more about your products.";
 
 /** wa.me link for a number (any format — only digits are kept) with a prefilled message. */
