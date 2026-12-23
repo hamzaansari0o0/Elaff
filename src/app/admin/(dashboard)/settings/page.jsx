@@ -223,7 +223,7 @@ export default function AdminSettingsPage() {
                       type="text"
                       value={form.phone}
                       onChange={(e) => set('phone', e.target.value)}
-                      placeholder="+1 (807) 808-8990"
+                      placeholder="+1 (782) 900-0678"
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-navy"
                     />
                   </div>
@@ -235,7 +235,7 @@ export default function AdminSettingsPage() {
                       type="text"
                       value={form.whatsapp}
                       onChange={(e) => set('whatsapp', e.target.value.replace(/[^\d]/g, ''))}
-                      placeholder="8618219441950"
+                      placeholder="17829000678"
                       className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-brand-navy font-mono"
                     />
                   </div>

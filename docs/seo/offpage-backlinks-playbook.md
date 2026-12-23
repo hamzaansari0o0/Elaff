@@ -39,8 +39,8 @@ Har directory par naam, address aur phone **bilkul ek jaisa** likhein. Isay NAP 
 | Company name | Elaff Trade Co. |
 | Website | https://elafftradingco.com |
 | Address | Yiwu City, Zhejiang Province, China |
-| Phone | +86 18219441950 |
-| Email | elaff.trading.co@gmail.com |
+| Phone | +1 (782) 900-0678 |
+| Email | info@elafftradingco.com |
 | Business type | Trading company (B2B wholesaler and exporter) |
 | Hours | Monday to Saturday, 9:00am to 8:00pm |
 | Founded | 2016 (Admin Settings mein yehi likha hai; sahi ho tabhi likhein) |

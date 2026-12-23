@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Phone, MapPin } from 'lucide-react';
+import { Phone, MapPin, MessageCircle } from 'lucide-react';
+import { PHONE_DISPLAY, telHref, buildWhatsAppLink } from '@/lib/contactInfo';
 import RevealText from '@/components/ui/RevealText';
 
 // `collections` is a short list of { title, slug } for the "Shop Easy" column —
@@ -57,7 +58,11 @@ export default function Footer({ collections = [] }) {
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-amber-400" />
-              <span><strong>TEL:</strong> +86 18219441950</span>
+              <span><strong>TEL:</strong>{' '}<a href={telHref()} className="hover:underline">{PHONE_DISPLAY}</a></span>
+            </div>
+            <div className="flex items-center gap-2">
+              <MessageCircle className="w-4 h-4 text-amber-400" />
+              <span><strong>WHATSAPP:</strong>{' '}<a href={buildWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="hover:underline">{PHONE_DISPLAY}</a></span>
             </div>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { pageMetadata, webPageLd, ORGANIZATION_ID } from '@/lib/seo';
 import JsonLd from '@/components/seo/JsonLd';
 import FaqSection from '@/components/seo/FaqSection';
 import { siteFaqs } from '@/lib/faqs';
+import { telHref, buildWhatsAppLink } from '@/lib/contactInfo';
 
 export const metadata = pageMetadata({
   title: 'Contact Us',
@@ -69,10 +70,20 @@ export default async function ContactPage() {
                     )}
                     {settings.phone && (
                       <a
-                        href={`tel:${settings.phone}`}
+                        href={telHref(settings.phone)}
                         className="flex items-center gap-1.5 text-xs font-semibold text-brand-navy hover:underline"
                       >
                         <Phone className="w-3.5 h-3.5" /> {settings.phone}
+                      </a>
+                    )}
+                    {settings.phone && (
+                      <a
+                        href={buildWhatsAppLink(settings.whatsapp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-xs font-semibold text-brand-navy hover:underline"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" /> WhatsApp: {settings.phone}
                       </a>
                     )}
                   </div>

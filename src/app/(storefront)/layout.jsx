@@ -9,6 +9,7 @@ import { getAllCollections, getCategoryCards } from '@/lib/products';
 import { pickFooterCollections } from '@/lib/footerLinks';
 import JsonLd from '@/components/seo/JsonLd';
 import { organizationLd, websiteLd } from '@/lib/seo';
+import WhatsAppButton from '@/components/chatbot/WhatsAppButton';
 
 // Applies to every page under this layout — without it, pages that don't set their
 // own revalidate (shop, product, collection) render fully static, so admin edits to
@@ -44,9 +45,10 @@ export default async function StorefrontLayout({ children }) {
           <Footer collections={footerCollections} />
         </SmoothScroll>
 
-        {/* The AI chatbot + WhatsApp buttons (bottom-right) are switched off. To bring them back,
-            import Chatbot from '@/components/chatbot/Chatbot' and render
-            <Chatbot whatsappNumber={companySettings.whatsapp} /> here. */}
+        {/* Floating WhatsApp button (bottom-right). The AI chatbot is still switched off; to bring it
+            back, import Chatbot from '@/components/chatbot/Chatbot' and render
+            <Chatbot whatsappNumber={companySettings.whatsapp} /> instead (it includes its own WhatsApp button). */}
+        <WhatsAppButton number={companySettings.whatsapp} />
       </MotionConfig>
     </CartProvider>
   );

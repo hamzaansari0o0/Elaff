@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bot, Loader2, Send, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { buildWhatsAppLink, WHATSAPP_GREETING } from '@/lib/contactInfo';
 
 const GREETING = "Hi! I'm the Elaff assistant. Ask me anything about our products or trade services.";
 const SESSION_STORAGE_KEY = 'elaff_chat_session_id';
 const SWIPE_THRESHOLD = 20; // px of horizontal drag before the front/back buttons swap
-// Falls back to this number when the admin hasn't set CompanySettings.whatsapp yet.
-const DEFAULT_WHATSAPP_NUMBER = '8618219441950';
 
 const HINT_TEXT = {
   chat: 'Ask this AI agent to find products or get store info',
@@ -23,11 +22,6 @@ function getOrCreateSessionId() {
     window.localStorage.setItem(SESSION_STORAGE_KEY, id);
   }
   return id;
-}
-
-function buildWhatsAppLink(rawNumber, message) {
-  const digits = (rawNumber || '').replace(/\D/g, '');
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 function WhatsAppIcon({ className }) {
@@ -153,10 +147,7 @@ export default function Chatbot({ whatsappNumber }) {
     trackEvent('whatsapp_click');
   }
 
-  const whatsappHref = buildWhatsAppLink(
-    whatsappNumber || DEFAULT_WHATSAPP_NUMBER,
-    "Hi! I'd like to know more about your products."
-  );
+  const whatsappHref = buildWhatsAppLink(whatsappNumber, WHATSAPP_GREETING);
 
   return (
     <>
